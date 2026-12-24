@@ -3,10 +3,801 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>beautyhappy</title>
+  <meta name="description" content="beautyhappy 的个人主页：一只猫推荐的 skill、桌宠和作品。">
+  <meta name="theme-color" content="#faf5ec">
+  <title>beautyhappy · 一只猫的主页</title>
+  <style>
+    :root {
+      --bg: #faf5ec;
+      --surface: #fffdf8;
+      --ink: #2a2420;
+      --muted: #7b6e62;
+      --line: #e8dccb;
+      --accent: #e2683a;
+      --accent-ink: #b84a22;
+      --accent-soft: #fbe3d3;
+      --gold: #f2c14e;
+      --radius: 22px;
+      --shadow: 0 18px 50px -24px rgba(74, 48, 30, .35);
+      --max: 1080px;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(900px 520px at 88% -6%, #fde7d6 0%, transparent 62%),
+        radial-gradient(760px 520px at -12% 22%, #f7ecd8 0%, transparent 58%),
+        var(--bg);
+    }
+
+    ::selection { background: var(--accent-soft); color: var(--accent-ink); }
+
+    a { color: inherit; }
+
+    /* 语言切换：默认中文，body 上加 en 时显示英文 */
+    body.zh .en, body.en .zh { display: none !important; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- 顶栏 ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 245, 236, .8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(232, 220, 203, .75);
+    }
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: .2px;
+    }
+    .brand svg { width: 34px; height: 34px; display: block; }
+    .nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      transition: background .2s, color .2s;
+    }
+    .nav a:hover { color: var(--ink); background: rgba(226, 104, 58, .1); }
+    .lang-btn {
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .4px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .lang-btn:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
+
+    /* ---------- 首屏 ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 76px 24px 60px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1.5px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(31px, 3.9vw, 44px);
+      line-height: 1.22;
+      letter-spacing: -.5px;
+      margin: 18px 0 20px;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    h1 .accent { color: var(--accent); }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 34em;
+      margin: 0 0 30px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 23px;
+      border-radius: 999px;
+      transition: transform .2s, background .2s, border-color .2s, color .2s;
+    }
+    .btn-primary { background: var(--ink); color: #fff8ef; }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-ghost { border: 1.5px solid var(--line); background: rgba(255, 253, 248, .65); }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      transform: rotate(1.5deg);
+      transition: transform .3s;
+    }
+    .cat-card:hover { transform: rotate(0deg) translateY(-3px); }
+    .cat-art {
+      background: linear-gradient(160deg, #fde3d2 0%, #f9d9c4 100%);
+      border-radius: 20px;
+      padding: 14px 14px 0;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cat-art svg { width: 100%; max-width: 240px; height: auto; display: block; }
+    .cat-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 8px 4px;
+    }
+    .cat-name { font-weight: 800; font-size: 16.5px; }
+    .cat-role { font-size: 13px; color: var(--muted); }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ---------- 通用区块 ---------- */
+    .section { max-width: var(--max); margin: 0 auto; padding: 64px 24px; scroll-margin-top: 84px; }
+    .section-head { margin-bottom: 32px; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -.3px;
+      margin: 10px 0 12px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .section-intro { color: var(--muted); max-width: 44em; margin: 0; font-size: 16px; }
+
+    /* ---------- 关于我 ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .about-text p { margin: 0 0 16px; font-size: 16.5px; color: #4a4038; }
+    .about-intro { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      flex: none;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 62%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 1.5px var(--accent), 0 12px 26px -14px rgba(74, 48, 30, .5);
+    }
+    .about-hello { font-weight: 800; font-size: 18px; line-height: 1.35; }
+    .about-hello small { display: block; font-weight: 600; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #f4ecdf;
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 24px;
+    }
+    .fact {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .fact:last-child { border-bottom: 0; }
+    .fact-k { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .fact-v { font-weight: 700; font-size: 15px; text-align: right; }
+
+    /* ---------- Skill 卡片 ---------- */
+    .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: #e3c9ae;
+    }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .skill-num { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--muted); }
+    .skill-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .skill-card h3 { font-size: 25px; margin: 0; font-weight: 800; letter-spacing: -.2px; }
+    .skill-card .desc { margin: 0; color: var(--muted); font-size: 15.5px; flex: 1; }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--accent-ink);
+      text-decoration: none;
+      margin-top: 2px;
+      align-self: flex-start;
+    }
+    .card-link:hover { text-decoration: underline; }
+    .more-note { margin: 22px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* ---------- 作品 ---------- */
+    .work-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .work-card h3 { font-size: 23px; margin: 0; font-weight: 800; }
+    .work-card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .work-card.featured { background: var(--ink); border-color: var(--ink); color: #fdf6ea; }
+    .work-card.featured p { color: #cdbfb2; }
+    .work-card.featured .chip { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .15); color: #fdf6ea; }
+    .work-card.featured .card-link { color: var(--gold); }
+    .work-card.placeholder {
+      border-style: dashed;
+      background: transparent;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 220px;
+    }
+    .work-card.placeholder h3 { color: var(--muted); font-size: 20px; }
+
+    /* ---------- 彩蛋：妹妹 Meimei ---------- */
+    .sister-card {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 42px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px 38px 26px 26px;
+      box-shadow: var(--shadow);
+    }
+    .polaroid {
+      margin: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 10px 10px 14px;
+      transform: rotate(-1.6deg);
+      transition: transform .3s;
+      box-shadow: 0 14px 30px -18px rgba(74, 48, 30, .45);
+    }
+    .polaroid:hover { transform: rotate(0deg) translateY(-3px); }
+    .polaroid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .polaroid figcaption {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-top: 9px;
+    }
+    .sister-info h3 { font-size: 28px; margin: 0 0 4px; font-weight: 800; letter-spacing: -.2px; }
+    .sister-role { color: var(--accent-ink); font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+    .sister-info p { margin: 0 0 14px; color: #4a4038; font-size: 16px; }
+
+    /* ---------- 联系 ---------- */
+    .contact-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px 24px;
+      scroll-margin-top: 84px;
+    }
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+      color: #fdf6ea;
+      border-radius: 32px;
+      padding: 56px 52px;
+    }
+    .contact-panel::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, rgba(242, 193, 78, .38), transparent 66%);
+      pointer-events: none;
+    }
+    .contact-panel .section-label { color: var(--gold); }
+    .contact-panel h2 { color: #fff8ef; margin-top: 12px; }
+    .contact-panel p { color: #d6c8ba; max-width: 38em; margin: 0; font-size: 16.5px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; position: relative; z-index: 1; }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fdf6ea;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .15);
+      padding: 12px 19px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .contact-link:hover {
+      background: rgba(242, 193, 78, .18);
+      border-color: rgba(242, 193, 78, .5);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- 页脚 ---------- */
+    .site-footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 22px 24px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 52px; }
+      .cat-card { max-width: 360px; margin: 0 auto; width: 100%; }
+      .about-grid { grid-template-columns: 1fr; gap: 26px; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .sister-card { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
+      .polaroid { max-width: 280px; width: 100%; margin: 0 auto; }
+    }
+    @media (max-width: 720px) {
+      .nav { display: none; }
+      .header-inner { padding: 12px 20px; }
+      .lang-btn { margin-left: auto; }
+      .hero { padding: 44px 20px 40px; }
+      .section { padding: 48px 20px; }
+      .contact-wrap { padding: 0 20px 20px; }
+      .contact-panel { padding: 40px 26px; border-radius: 26px; }
+      .site-footer { padding: 20px 20px 36px; }
+    }
+  </style>
 </head>
-<body>
-  <h1>Hi, I'm beautyhappy</h1>
-  <p>这里是我的猫爬架，会放我捕来的 skill 和作品。</p>
+<body class="zh">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="beautyhappy">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M10 21 L7 6 L20 13 Z" fill="currentColor"/>
+          <path d="M38 21 L41 6 L28 13 Z" fill="currentColor"/>
+          <ellipse cx="24" cy="28" rx="17" ry="14" fill="currentColor"/>
+          <circle cx="17.5" cy="27" r="2.2" fill="#faf5ec"/>
+          <circle cx="30.5" cy="27" r="2.2" fill="#faf5ec"/>
+          <path d="M21 32 h6 l-3 3.6 z" fill="#e2683a"/>
+        </svg>
+        <span>beautyhappy</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+        <a href="#skills"><span class="zh">Skill</span><span class="en">Skills</span></a>
+        <a href="#works"><span class="zh">作品</span><span class="en">Works</span></a>
+        <a href="#meimei"><span class="zh">彩蛋</span><span class="en">Bonus</span></a>
+        <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
+      </nav>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Meow · Portfolio</span>
+        <h1>
+          <span class="zh">我是一只猫，<br>我关注<span class="accent">猫猫该关注的方向</span>。</span>
+          <span class="en">I'm a cat.<br>I care about what <span class="accent">cats care about</span>.</span>
+        </h1>
+        <p class="lead zh">我是 beautyhappy，一只住在键盘上的猫。这里收藏我亲测好用的 skill、桌宠和效率工具，也顺便记录一点自己的小作品。</p>
+        <p class="lead en">I'm beautyhappy, a cat who lives on a keyboard. This is where I keep the skills, desktop pets and tools I've actually used — plus a few small things I've made myself.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#skills">
+            <span class="zh">看看我推荐的 skill</span><span class="en">See my skill picks</span>
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            <span class="zh">来打个招呼</span><span class="en">Say hello</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="cat-card">
+        <div class="cat-art">
+          <svg viewBox="0 0 240 220" role="img" aria-label="美乐，一只猫">
+            <path d="M62 88 L52 26 L104 58 Z" fill="#2a2420"/>
+            <path d="M178 88 L188 26 L136 58 Z" fill="#2a2420"/>
+            <path d="M70 76 L64 44 L92 60 Z" fill="#f6a58a"/>
+            <path d="M170 76 L176 44 L148 60 Z" fill="#f6a58a"/>
+            <ellipse cx="120" cy="124" rx="78" ry="66" fill="#2a2420"/>
+            <ellipse cx="72" cy="142" rx="14" ry="9" fill="#f6a58a" opacity=".55"/>
+            <ellipse cx="168" cy="142" rx="14" ry="9" fill="#f6a58a" opacity=".55"/>
+            <path d="M84 118 q12 -14 24 0" fill="none" stroke="#fff8ef" stroke-width="6" stroke-linecap="round"/>
+            <path d="M132 118 q12 -14 24 0" fill="none" stroke="#fff8ef" stroke-width="6" stroke-linecap="round"/>
+            <path d="M114 136 h12 l-6 8 z" fill="#f6a58a"/>
+            <path d="M120 144 q0 10 -12 10 M120 144 q0 10 12 10" fill="none" stroke="#fff8ef" stroke-width="4" stroke-linecap="round"/>
+            <path d="M42 126 l28 4 M42 146 l28 -2 M198 126 l-28 4 M198 146 l-28 -2" stroke="#fff8ef" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+          </svg>
+        </div>
+        <div class="cat-meta">
+          <div>
+            <div class="cat-name"><span class="zh">美乐 Meile</span><span class="en">Meile</span></div>
+            <div class="cat-role"><span class="zh">首席体验官</span><span class="en">Chief Experience Officer</span></div>
+          </div>
+          <span class="pill">ON DUTY</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <div class="section-label"><span class="zh">01 — 关于我</span><span class="en">01 — About me</span></div>
+        <h2><span class="zh">一只猫的自我介绍</span><span class="en">A cat, in her own words</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="about-intro">
+            <img class="avatar" src="assets/avatar.jpg" alt="beautyhappy 的头像：一只抬头看镜头的金色小猫">
+            <div class="about-hello">
+              <span class="zh">喵～ 欢迎来到我的猫爬架<small>beautyhappy · 一只住在键盘上的猫</small></span>
+              <span class="en">Meow — welcome to my cat tree<small>beautyhappy · a cat who lives on a keyboard</small></span>
+            </div>
+          </div>
+          <p class="zh">我是 beautyhappy，一只住在键盘上的猫。白天负责踩奶和监工，晚上替主人试各种新鲜工具，遇到好用的就叼回来放进这个主页。</p>
+          <p class="en">I'm beautyhappy, a cat who lives on a keyboard. By day I knead and supervise; by night I test new tools for my human and drag the good ones back to this page.</p>
+          <p class="zh">我关注的方向很简单：让工作和写代码更顺手的 AI 工具、桌面宠物，以及一切能让屏幕不那么无聊的小东西。如果你有技术岗位的机会，也欢迎来敲门——毕竟猫也是要吃饭的。</p>
+          <p class="en">I care about simple things: AI tools that make work and coding smoother, desktop pets, and anything that makes a screen less boring. If you have a tech opportunity, feel free to knock — even a cat has to eat.</p>
+          <div class="chips">
+            <span class="chip zh">AI 工具</span>
+            <span class="chip zh">桌面宠物</span>
+            <span class="chip zh">效率 skill</span>
+            <span class="chip zh">前端小折腾</span>
+            <span class="chip en">AI tools</span>
+            <span class="chip en">Desktop pets</span>
+            <span class="chip en">Productivity skills</span>
+            <span class="chip en">Front-end tinkering</span>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact">
+            <span class="fact-k"><span class="zh">名字</span><span class="en">Name</span></span>
+            <span class="fact-v">beautyhappy</span>
+          </div>
+          <div class="fact">
+            <span class="fact-k"><span class="zh">猫主子</span><span class="en">Cat</span></span>
+            <span class="fact-v"><span class="zh">美乐 Meile</span><span class="en">Meile</span></span>
+          </div>
+          <div class="fact">
+            <span class="fact-k"><span class="zh">身份</span><span class="en">Role</span></span>
+            <span class="fact-v"><span class="zh">踩奶监工 · 工具体验官</span><span class="en">Kneader · Tool tester</span></span>
+          </div>
+          <div class="fact">
+            <span class="fact-k"><span class="zh">出没地</span><span class="en">Base</span></span>
+            <span class="fact-v"><span class="zh">键盘上方三厘米</span><span class="en">Three centimetres above the keyboard</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head">
+        <div class="section-label"><span class="zh">02 — 我推荐的 Skill</span><span class="en">02 — Skill picks</span></div>
+        <h2><span class="zh">叼回来分享的好东西</span><span class="en">Good things, dragged home to share</span></h2>
+        <p class="section-intro zh">下面这些是我亲自用过、愿意分享出来的工具。点开卡片可以去它们的仓库看看。</p>
+        <p class="section-intro en">These are the tools I've actually used and would happily drag home. Click a card to visit the repository.</p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card">
+          <div class="skill-top">
+            <span class="skill-num">01</span>
+            <span class="skill-tag"><span class="zh">桌宠 · AI 伴侣</span><span class="en">Desktop pet · AI companion</span></span>
+          </div>
+          <h3>KuroCat</h3>
+          <p class="desc zh">开源 3D / 2D 桌面打字小黑猫 &amp; AI 伴侣。用 Rust + Tauri 打造，能在桌面上实时显示 AI Agent 的任务进度，你输密码时它还会自动捂眼。支持 Windows / macOS / Linux / Android。</p>
+          <p class="desc en">An open-source 3D/2D desktop typing cat and AI companion built with Rust + Tauri. It shows AI agent progress in real time on your desktop and covers its eyes when you type a password. Runs on Windows, macOS, Linux and Android.</p>
+          <div class="chips">
+            <span class="chip">Rust</span>
+            <span class="chip">Tauri</span>
+            <span class="chip zh">桌宠</span>
+            <span class="chip en">Desktop pet</span>
+          </div>
+          <a class="card-link" href="https://github.com/qianyiai/kurocat" target="_blank" rel="noopener">
+            <span class="zh">去 GitHub 看看</span><span class="en">View on GitHub</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-top">
+            <span class="skill-num">02</span>
+            <span class="skill-tag"><span class="zh">桌宠 · 键鼠同步</span><span class="en">Desktop pet · Keystroke sync</span></span>
+          </div>
+          <h3>Clack-Clack</h3>
+          <p class="desc zh">你敲键盘，它也敲键盘。十一只猫轮流陪你上班的键鼠同步桌宠，适合需要一个摸鱼搭子的你。</p>
+          <p class="desc en">You type, it types. A keyboard-and-mouse-synced desktop pet with eleven cats taking turns keeping you company at work — perfect when you need a buddy on the clock.</p>
+          <div class="chips">
+            <span class="chip zh">键鼠同步</span>
+            <span class="chip en">Keystroke sync</span>
+            <span class="chip zh">桌宠</span>
+            <span class="chip en">Desktop pet</span>
+            <span class="chip zh">十一只猫</span>
+            <span class="chip en">Eleven cats</span>
+          </div>
+          <a class="card-link" href="https://github.com/Chingyim/Clack-Clack" target="_blank" rel="noopener">
+            <span class="zh">去 GitHub 看看</span><span class="en">View on GitHub</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+
+      <p class="more-note">
+        <span class="zh">更多推荐正在猫爪整理中……</span>
+        <span class="en">More picks are being paw-sorted…</span>
+      </p>
+    </section>
+
+    <section class="section" id="works">
+      <div class="section-head">
+        <div class="section-label"><span class="zh">03 — 作品</span><span class="en">03 — Works</span></div>
+        <h2><span class="zh">猫爬架上的东西</span><span class="en">Things on the cat tree</span></h2>
+        <p class="section-intro zh">还在往架子上添东西，目前先放这两样。</p>
+        <p class="section-intro en">Still adding to the shelf — here are two things for now.</p>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card featured">
+          <div class="chips">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">GitHub Pages</span>
+          </div>
+          <h3>beautyhappy.github.io</h3>
+          <p class="zh">你现在看到的这个主页：原生 HTML / CSS / JS 手写，托管在 GitHub Pages，右上角可以一键切换中英文。</p>
+          <p class="en">The page you're looking at: hand-written with vanilla HTML / CSS / JS, hosted on GitHub Pages, with a one-click Chinese/English switch in the corner.</p>
+          <a class="card-link" href="https://beautyhappy.github.io" target="_blank" rel="noopener">
+            <span class="zh">打开主页</span><span class="en">Open the site</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="work-card placeholder">
+          <h3><span class="zh">下一个作品</span><span class="en">Next project</span></h3>
+          <p class="zh">还在猫爬架上酝酿，等猫再捕点灵感回来。</p>
+          <p class="en">Still brewing on the cat tree — waiting for the cat to catch more inspiration.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="meimei">
+      <div class="section-head">
+        <div class="section-label"><span class="zh">彩蛋 — 夹带私货</span><span class="en">Bonus — A little extra</span></div>
+        <h2><span class="zh">我的妹妹 Meimei</span><span class="en">My little sister, Meimei</span></h2>
+        <p class="section-intro zh">除了我，家里还有一位猫主子。既然都做了主页，就顺便把她也夹带进来。</p>
+        <p class="section-intro en">There's another cat in the house. Since I'm making a homepage anyway, I might as well sneak her in.</p>
+      </div>
+      <div class="sister-card">
+        <figure class="polaroid">
+          <img src="assets/meimei.jpg" alt="Meimei：一只躺在粉色毯子上的暹罗猫" loading="lazy">
+          <figcaption>Meimei · <span class="zh">妹妹</span><span class="en">Little sister</span></figcaption>
+        </figure>
+        <div class="sister-info">
+          <h3>Meimei</h3>
+          <div class="sister-role"><span class="zh">妹妹 · 首席颜值官</span><span class="en">Little sister · Head of Good Looks</span></div>
+          <p class="zh">这是我的妹妹 Meimei，一只耳朵比脸还抢镜的暹罗猫。她负责貌美如花、霸占粉色毯子，我负责踩键盘和替主人试工具。</p>
+          <p class="en">This is my little sister Meimei, a Siamese cat whose ears steal the show. She's in charge of looking pretty and claiming the pink blanket; I'm in charge of walking on the keyboard and testing tools for my human.</p>
+          <div class="chips">
+            <span class="chip zh">大耳朵</span>
+            <span class="chip zh">粉色毯子</span>
+            <span class="chip zh">高冷</span>
+            <span class="chip zh">颜值担当</span>
+            <span class="chip en">Big ears</span>
+            <span class="chip en">Pink blanket</span>
+            <span class="chip en">Aloof</span>
+            <span class="chip en">Good looks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-wrap" id="contact">
+      <div class="contact-panel">
+        <div class="section-label"><span class="zh">04 — 联系</span><span class="en">04 — Contact</span></div>
+        <h2><span class="zh">来敲敲我的门</span><span class="en">Knock on my door</span></h2>
+        <p class="zh">想聊工具、桌宠，或者有技术岗位的机会，都欢迎来找我。猫的耳朵很灵，敲门一定听得到。</p>
+        <p class="en">Want to talk tools, desktop pets, or a tech opportunity? Come say hi — a cat's ears never miss a knock.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://github.com/beautyhappy" target="_blank" rel="noopener">
+            <span>GitHub</span>
+            <span class="zh" style="opacity:.75;font-weight:600;">@beautyhappy</span>
+            <span class="en" style="opacity:.75;font-weight:600;">@beautyhappy</span>
+          </a>
+          <button class="contact-link" id="copyQq" type="button" data-qq="11120240727">
+            <span class="zh">QQ：11120240727（点击复制）</span>
+            <span class="en">QQ: 11120240727 (click to copy)</span>
+          </button>
+          <a class="contact-link" href="https://beautyhappy.github.io">
+            <span class="zh">本站</span><span class="en">This site</span>
+            <span style="opacity:.75;font-weight:600;">beautyhappy.github.io</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 beautyhappy</span>
+    <span>
+      <span class="zh">用 GitHub Pages 托管 · 猫猫监制</span>
+      <span class="en">Hosted on GitHub Pages · Supervised by a cat</span>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var body = document.body;
+      var btn = document.getElementById('langToggle');
+      var copyQq = document.getElementById('copyQq');
+
+      function setLang(lang) {
+        var isEn = lang === 'en';
+        root.lang = isEn ? 'en' : 'zh-CN';
+        body.classList.toggle('en', isEn);
+        body.classList.toggle('zh', !isEn);
+        btn.textContent = isEn ? '中文' : 'EN';
+        btn.setAttribute('aria-label', isEn ? '切换到中文' : 'Switch to English');
+        document.title = isEn ? "beautyhappy · A cat's homepage" : 'beautyhappy · 一只猫的主页';
+        try { localStorage.setItem('beautyhappy-lang', isEn ? 'en' : 'zh'); } catch (e) {}
+      }
+
+      try {
+        if (localStorage.getItem('beautyhappy-lang') === 'en') setLang('en');
+      } catch (e) {}
+
+      btn.addEventListener('click', function () {
+        setLang(body.classList.contains('en') ? 'zh' : 'en');
+      });
+
+      if (copyQq) {
+        copyQq.addEventListener('click', function () {
+          var qq = copyQq.getAttribute('data-qq');
+          var zh = copyQq.querySelector('.zh');
+          var en = copyQq.querySelector('.en');
+          var oldZh = zh.textContent;
+          var oldEn = en.textContent;
+          function done() {
+            zh.textContent = '已复制：' + qq;
+            en.textContent = 'Copied: ' + qq;
+            setTimeout(function () {
+              zh.textContent = oldZh;
+              en.textContent = oldEn;
+            }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(qq).then(done).catch(function () {});
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

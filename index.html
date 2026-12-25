@@ -43,6 +43,13 @@
     ::selection { background: var(--accent-soft); color: var(--accent-ink); }
 
     a { color: inherit; }
+    code {
+      font-family: var(--mono);
+      font-size: .88em;
+      background: #f6ecd7;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
 
     /* 语言切换：默认中文，body 上加 en 时显示英文 */
     body.zh .en, body.en .zh { display: none !important; }
@@ -309,6 +316,8 @@
     }
     .skill-card h3 { font-size: 25px; margin: 0; font-weight: 800; letter-spacing: -.2px; }
     .skill-card .desc { margin: 0; color: var(--muted); font-size: 15.5px; flex: 1; }
+    .skill-card.wide { grid-column: 1 / -1; }
+    .skill-card.wide .desc { max-width: 62em; }
     .card-link {
       display: inline-flex;
       align-items: center;
@@ -646,6 +655,29 @@
             <span class="chip en">Eleven cats</span>
           </div>
           <a class="card-link" href="https://github.com/Chingyim/Clack-Clack" target="_blank" rel="noopener">
+            <span class="zh">去 GitHub 看看</span><span class="en">View on GitHub</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="skill-card wide">
+          <div class="skill-top">
+            <span class="skill-num">03</span>
+            <span class="skill-tag"><span class="zh">AI 教学 · Skill</span><span class="en">AI tutoring · Skill</span></span>
+          </div>
+          <h3>Agent Skills · Jane Street</h3>
+          <p class="desc zh">Jane Street 开源的 AI Agent 技能合集，每个技能就是一个带 <code>SKILL.md</code> 的文件夹。目前包含 socratic-tutor：把大模型变成严格的苏格拉底式私人导师——先摸底诊断，再生成 0～5 级技能图，一次只问一个问题，带间隔复习和最终测评。我学 GitHub 用的就是它。</p>
+          <p class="desc en">Jane Street's open-source collection of AI agent skills — each skill is a folder with a <code>SKILL.md</code> file. It currently ships socratic-tutor, which turns an LLM into a strict personal tutor: a diagnostic first, a 0–5 skill map, one question at a time, spaced review and a final assessment. It's the skill I used to learn GitHub.</p>
+          <div class="chips">
+            <span class="chip">SKILL.md</span>
+            <span class="chip zh">苏格拉底式教学</span>
+            <span class="chip en">Socratic tutoring</span>
+            <span class="chip zh">间隔复习</span>
+            <span class="chip en">Spaced review</span>
+            <span class="chip zh">0～5 级技能图</span>
+            <span class="chip en">0–5 skill map</span>
+          </div>
+          <a class="card-link" href="https://github.com/janestreet/agent_skills" target="_blank" rel="noopener">
             <span class="zh">去 GitHub 看看</span><span class="en">View on GitHub</span>
             <span aria-hidden="true">→</span>
           </a>

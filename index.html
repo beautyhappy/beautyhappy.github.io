@@ -258,6 +258,72 @@
     }
     .about-hello { font-weight: 800; font-size: 18px; line-height: 1.35; }
     .about-hello small { display: block; font-weight: 600; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+    /* 键盘猫工作照 */
+    .work-snap {
+      position: relative;
+      margin: 26px 0 0;
+      max-width: 520px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 11px 14px;
+      transform: rotate(-1.4deg);
+      box-shadow: 0 16px 34px -20px rgba(88, 60, 22, .5);
+      transition: transform .3s;
+    }
+    .work-snap:hover { transform: rotate(0deg) translateY(-3px); }
+    .work-snap::before,
+    .work-snap::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      width: 78px;
+      height: 24px;
+      background: rgba(240, 197, 106, .78);
+      border-left: 1px dashed rgba(148, 102, 26, .25);
+      border-right: 1px dashed rgba(148, 102, 26, .25);
+      box-shadow: 0 2px 4px rgba(88, 60, 22, .12);
+    }
+    .work-snap::before { left: 26px; transform: rotate(-5deg); }
+    .work-snap::after { right: 26px; transform: rotate(4deg); }
+    .snap-photo { position: relative; }
+    .snap-photo img { display: block; width: 100%; border-radius: 10px; }
+    .bubble {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px 14px 14px 3px;
+      padding: 6px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      transform: rotate(-2deg);
+      box-shadow: 2px 3px 0 rgba(43, 35, 26, .18);
+    }
+    .work-snap figcaption {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 4px 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .snap-tag {
+      flex: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
     .chip {
       font-size: 12.5px;
@@ -577,6 +643,16 @@
           </div>
           <p class="zh">我是 beautyhappy，一只住在键盘上的猫。白天负责踩奶和监工，晚上试各种新鲜工具，遇到好用的就叼回来放进这个主页。</p>
           <p class="en">I'm beautyhappy, a cat who lives on a keyboard. By day I knead and supervise; by night I test new tools and drag the good ones back to this page.</p>
+          <figure class="work-snap">
+            <div class="snap-photo">
+              <img src="assets/onkeyboard.jpg" alt="美乐趴在键盘上，爪子按着键帽，一脸不爽地看着镜头" loading="lazy">
+              <span class="bubble"><span class="zh">这键，归我了。</span><span class="en">This key is mine.</span></span>
+            </div>
+            <figcaption>
+              <span class="snap-tag"><span class="zh">工作照</span><span class="en">AT WORK</span></span>
+              <span><span class="zh">一只住在键盘上的猫，正压在键帽上，拒绝挪窝。</span><span class="en">A cat who lives on a keyboard — parked on the keys, refusing to move.</span></span>
+            </figcaption>
+          </figure>
           <div class="chips">
             <span class="chip zh">AI 工具</span>
             <span class="chip zh">桌面宠物</span>

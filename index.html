@@ -241,8 +241,8 @@
     .about-grid {
       display: grid;
       grid-template-columns: 1.1fr .9fr;
-      gap: 40px;
-      align-items: start;
+      gap: 26px 40px;
+      align-items: stretch;
     }
     .about-text p { margin: 0 0 16px; font-size: 16.5px; color: #4a4038; }
     .about-intro { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
@@ -262,8 +262,8 @@
     /* 键盘猫工作照 */
     .work-snap {
       position: relative;
-      margin: 26px 0 0;
-      max-width: 520px;
+      margin: 0;
+      max-width: 430px;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -324,6 +324,51 @@
       padding: 3px 9px;
       border-radius: 999px;
     }
+
+    /* 猫生信条 */
+    .creed-card {
+      background: linear-gradient(160deg, #f9e9c8 0%, #f1d49a 100%);
+      border: 1px solid #e6cd9a;
+      border-radius: 28px;
+      padding: 30px 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .creed-card::before {
+      content: "\201C";
+      position: absolute;
+      top: -18px;
+      right: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 150px;
+      line-height: 1;
+      color: rgba(148, 102, 26, .16);
+      pointer-events: none;
+    }
+    .creed-card .section-label { color: var(--accent-ink); position: relative; }
+    .creed-card blockquote {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.65;
+      font-weight: 800;
+      letter-spacing: -.2px;
+      color: var(--ink);
+      position: relative;
+    }
+    .creed-card cite {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent-ink);
+    }
+    .creed-paws { display: flex; gap: 8px; color: var(--accent-ink); opacity: .45; }
+    .creed-paws svg { width: 22px; height: 22px; transform: rotate(-12deg); }
+    .creed-paws svg:nth-child(2) { transform: rotate(8deg) translateY(-4px); }
+    .creed-paws svg:nth-child(3) { transform: rotate(-4deg); }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
     .chip {
       font-size: 12.5px;
@@ -339,6 +384,9 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 10px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .fact {
       display: flex;
@@ -536,6 +584,7 @@
       .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 52px; }
       .cat-card { max-width: 360px; margin: 0 auto; width: 100%; }
       .about-grid { grid-template-columns: 1fr; gap: 26px; }
+      .work-snap { margin: 0 auto; }
       .skill-grid { grid-template-columns: 1fr; }
       .work-grid { grid-template-columns: 1fr; }
       .sister-card { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
@@ -643,16 +692,6 @@
           </div>
           <p class="zh">我是 beautyhappy，一只住在键盘上的猫。白天负责踩奶和监工，晚上试各种新鲜工具，遇到好用的就叼回来放进这个主页。</p>
           <p class="en">I'm beautyhappy, a cat who lives on a keyboard. By day I knead and supervise; by night I test new tools and drag the good ones back to this page.</p>
-          <figure class="work-snap">
-            <div class="snap-photo">
-              <img src="assets/onkeyboard.jpg" alt="美乐趴在键盘上，爪子按着键帽，一脸不爽地看着镜头" loading="lazy">
-              <span class="bubble"><span class="zh">这键，归我了。</span><span class="en">This key is mine.</span></span>
-            </div>
-            <figcaption>
-              <span class="snap-tag"><span class="zh">工作照</span><span class="en">AT WORK</span></span>
-              <span><span class="zh">一只住在键盘上的猫，正压在键帽上，拒绝挪窝。</span><span class="en">A cat who lives on a keyboard — parked on the keys, refusing to move.</span></span>
-            </figcaption>
-          </figure>
           <div class="chips">
             <span class="chip zh">AI 工具</span>
             <span class="chip zh">桌面宠物</span>
@@ -682,6 +721,31 @@
             <span class="fact-v"><span class="zh">键盘上方三厘米</span><span class="en">Three centimetres above the keyboard</span></span>
           </div>
         </div>
+
+        <figure class="work-snap">
+          <div class="snap-photo">
+            <img src="assets/onkeyboard.jpg" alt="美乐趴在键盘上，爪子按着键帽，一脸不爽地看着镜头" loading="lazy">
+            <span class="bubble"><span class="zh">这键，归我了。</span><span class="en">This key is mine.</span></span>
+          </div>
+          <figcaption>
+            <span class="snap-tag"><span class="zh">工作照</span><span class="en">AT WORK</span></span>
+            <span><span class="zh">一只住在键盘上的猫，正压在键帽上，拒绝挪窝。</span><span class="en">A cat who lives on a keyboard — parked on the keys, refusing to move.</span></span>
+          </figcaption>
+        </figure>
+
+        <aside class="creed-card">
+          <div class="section-label"><span class="zh">猫生信条</span><span class="en">Cat's creed</span></div>
+          <blockquote>
+            <span class="zh">键盘是床，纸箱是城堡，杯子里的水永远最好喝。</span>
+            <span class="en">Keyboards are beds, boxes are castles, and water from a glass always tastes best.</span>
+          </blockquote>
+          <cite>— Meile</cite>
+          <div class="creed-paws" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4"/><circle cx="5.6" cy="10.4" r="2"/><circle cx="9.6" cy="6.4" r="2"/><circle cx="14.4" cy="6.4" r="2"/><circle cx="18.4" cy="10.4" r="2"/></svg>
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4"/><circle cx="5.6" cy="10.4" r="2"/><circle cx="9.6" cy="6.4" r="2"/><circle cx="14.4" cy="6.4" r="2"/><circle cx="18.4" cy="10.4" r="2"/></svg>
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4"/><circle cx="5.6" cy="10.4" r="2"/><circle cx="9.6" cy="6.4" r="2"/><circle cx="14.4" cy="6.4" r="2"/><circle cx="18.4" cy="10.4" r="2"/></svg>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -814,15 +878,15 @@
         <div class="sister-info">
           <h3>Meimei</h3>
           <div class="sister-role"><span class="zh">妹妹 · 首席颜值官</span><span class="en">Little sister · Head of Good Looks</span></div>
-          <p class="zh">一只耳朵比脸还抢镜的暹罗猫。她负责貌美如花、霸占粉色毯子，我负责踩键盘和试工具。至于素质嘛——不详。</p>
-          <p class="en">A Siamese cat whose ears steal the show. She's in charge of looking pretty and claiming the pink blanket; I'm in charge of walking on the keyboard and testing tools. As for her manners — unknown.</p>
+          <p class="zh">一只耳朵比脸还抢镜的暹罗猫。她负责‘折磨我’、霸占猫爬架，我负责踩键盘和删代码。</p>
+          <p class="en">A Siamese cat whose ears steal the show. She's in charge of 'torturing me' and claiming the cat tree; I'm in charge of walking on the keyboard and deleting code.</p>
           <div class="chips">
             <span class="chip zh">大耳朵</span>
-            <span class="chip zh">粉色毯子</span>
+            <span class="chip zh">猫爬架</span>
             <span class="chip zh">素质不详</span>
             <span class="chip zh">颜值担当</span>
             <span class="chip en">Big ears</span>
-            <span class="chip en">Pink blanket</span>
+            <span class="chip en">Cat tree</span>
             <span class="chip en">Manners: unknown</span>
             <span class="chip en">Good looks</span>
           </div>
